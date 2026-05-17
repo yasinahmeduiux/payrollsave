@@ -1,0 +1,223 @@
+<!-- DEDUCTIONS & EXPENSES SECTION -->
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    
+    <!-- GROUP 1: Deduction Overview (Top Row) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Total Deductions (Main Card) -->
+        <div class="bg-rose-600 rounded-[2rem] p-8 shadow-xl shadow-rose-200 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+            <div class="relative z-10">
+                <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-6 border border-white/20">
+                    <i data-lucide="minus-circle" class="w-6 h-6 text-white"></i>
+                </div>
+                <div class="flex justify-between items-start mb-1">
+                    <p class="text-[10px] font-black text-rose-200 uppercase tracking-widest">Total Deductions</p>
+                    <span class="bg-white/20 text-white text-[10px] font-black px-2 py-0.5 rounded-full">16% of Salary</span>
+                </div>
+                <div class="cursor-pointer group/reveal" onclick="revealSalary(this, '৳15,000')">
+                    <h2 class="text-3xl font-black text-white salary-value">৳••••••</h2>
+                    <p class="text-[10px] text-rose-300 mt-2 font-bold uppercase tracking-widest">This Month</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Tax Deduction Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center border border-slate-100">
+                    <i data-lucide="landmark" class="w-6 h-6 text-slate-600"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-black text-slate-900">Income Tax</h3>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Monthly Deduction</p>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <div class="cursor-pointer" onclick="revealSalary(this, '৳4,500')">
+                    <h4 class="text-xl font-black text-slate-900 salary-value">৳••••••</h4>
+                </div>
+                <div class="pt-4 border-t border-slate-50 flex justify-between items-center">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase">Yearly Total</span>
+                    <span class="text-xs font-black text-slate-700 cursor-pointer" onclick="revealSalary(this, '৳54,000')">৳••••••</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Provident Fund (PF) Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center border border-blue-100">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-blue-500"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-black text-slate-900">Provident Fund</h3>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">PF Contribution</p>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <div class="flex justify-between text-xs">
+                    <span class="text-slate-400 font-bold">Employee (10%)</span>
+                    <span class="font-black text-slate-800 cursor-pointer" onclick="revealSalary(this, '৳7,000')">৳••••••</span>
+                </div>
+                <div class="flex justify-between text-xs">
+                    <span class="text-slate-400 font-bold">Employer (10%)</span>
+                    <span class="font-black text-slate-800 cursor-pointer" onclick="revealSalary(this, '৳7,000')">৳••••••</span>
+                </div>
+                <div class="pt-3 mt-3 border-t border-slate-50 flex justify-between items-center">
+                    <span class="text-[10px] font-black text-blue-600 uppercase">Total Balance</span>
+                    <span class="text-sm font-black text-blue-600 cursor-pointer" onclick="revealSalary(this, '৳1,45,000')">৳••••••</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GROUP 2: Expense Breakdown -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 4: Loan Deduction Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm md:col-span-1">
+            <h3 class="text-sm font-black text-slate-900 mb-6 flex items-center gap-2">
+                <i data-lucide="credit-card" class="w-4 h-4 text-slate-400"></i> Loan Repayment
+            </h3>
+            <div class="space-y-6">
+                <div>
+                    <div class="flex justify-between items-end mb-2">
+                        <p class="text-[10px] font-black text-slate-400 uppercase">Monthly EMI</p>
+                        <span class="text-sm font-black text-slate-900 cursor-pointer" onclick="revealSalary(this, '৳2,500')">৳••••••</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div class="bg-rose-500 h-full w-[45%] rounded-full"></div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl">
+                    <span class="text-[10px] font-bold text-slate-500 uppercase">Remaining</span>
+                    <span class="text-xs font-black text-slate-700 cursor-pointer" onclick="revealSalary(this, '৳45,000')">৳••••••</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5: Transport Cost Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+            <div class="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center mb-6 border border-amber-100">
+                <i data-lucide="bus" class="w-5 h-5 text-amber-500"></i>
+            </div>
+            <h3 class="text-sm font-black text-slate-900 mb-1">Transport Cost</h3>
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6">Monthly Deduction</p>
+            <div class="cursor-pointer" onclick="revealSalary(this, '৳800')">
+                <h4 class="text-2xl font-black text-slate-900 salary-value">৳••••••</h4>
+            </div>
+        </div>
+
+        <!-- Card 6: Lunch Cost Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+            <div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center mb-6 border border-emerald-100">
+                <i data-lucide="utensils" class="w-5 h-5 text-emerald-500"></i>
+            </div>
+            <h3 class="text-sm font-black text-slate-900 mb-1">Lunch/Meal Cost</h3>
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6">Monthly Deduction</p>
+            <div class="cursor-pointer" onclick="revealSalary(this, '৳200')">
+                <h4 class="text-2xl font-black text-slate-900 salary-value">৳••••••</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- GROUP 3: Insights & Analytics -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Card 7: Deduction Breakdown (Pie Chart Placeholder) -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+            <h3 class="text-sm font-black text-slate-900 mb-8">Deduction Breakdown</h3>
+            <div class="relative w-40 h-40 mx-auto mb-8">
+                <!-- Simple SVG Pie Chart Placeholder -->
+                <svg viewBox="0 0 32 32" class="w-full h-full -rotate-90">
+                    <circle r="16" cx="16" cy="16" fill="transparent" stroke="#f43f5e" stroke-width="32" stroke-dasharray="45 100" />
+                    <circle r="16" cx="16" cy="16" fill="transparent" stroke="#3b82f6" stroke-width="32" stroke-dasharray="30 100" stroke-dashoffset="-45" />
+                    <circle r="16" cx="16" cy="16" fill="transparent" stroke="#f59e0b" stroke-width="32" stroke-dasharray="15 100" stroke-dashoffset="-75" />
+                    <circle r="16" cx="16" cy="16" fill="transparent" stroke="#e2e8f0" stroke-width="32" stroke-dasharray="10 100" stroke-dashoffset="-90" />
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="bg-white rounded-full w-24 h-24 shadow-inner flex flex-col items-center justify-center">
+                        <span class="text-[10px] font-black text-slate-400 uppercase">Total</span>
+                        <span class="text-xs font-black text-slate-900">100%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-rose-500"></div>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase">Tax (45%)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase">PF (30%)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-amber-500"></div>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase">Loan (15%)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-slate-200"></div>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase">Others (10%)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 8: Deduction History Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm lg:col-span-2 overflow-hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-sm font-black text-slate-900">Deduction History</h3>
+                <div class="flex gap-2">
+                    <select class="bg-slate-50 border-none rounded-xl px-3 py-1.5 text-[10px] font-black text-slate-600 outline-none focus:ring-2 focus:ring-rose-500">
+                        <option>2026</option>
+                        <option>2025</option>
+                    </select>
+                </div>
+            </div>
+            <div class="overflow-x-auto max-h-[300px] overflow-y-auto custom-scrollbar">
+                <table class="w-full text-left border-separate border-spacing-y-3">
+                    <thead>
+                        <tr class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                            <th class="pb-4 px-4 sticky top-0 bg-white z-10">Date</th>
+                            <th class="pb-4 px-4 sticky top-0 bg-white z-10">Type</th>
+                            <th class="pb-4 px-4 sticky top-0 bg-white z-10">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl">
+                            <td class="py-4 px-4 font-bold text-slate-800 rounded-l-2xl">10 Apr 2026</td>
+                            <td class="py-4 px-4 text-slate-500 font-medium">Income Tax</td>
+                            <td class="py-4 px-4 font-black text-rose-600 rounded-r-2xl cursor-pointer" onclick="revealSalary(this, '৳4,500')">৳••••••</td>
+                        </tr>
+                        <tr class="bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl">
+                            <td class="py-4 px-4 font-bold text-slate-800 rounded-l-2xl">10 Apr 2026</td>
+                            <td class="py-4 px-4 text-slate-500 font-medium">Provident Fund</td>
+                            <td class="py-4 px-4 font-black text-rose-600 rounded-r-2xl cursor-pointer" onclick="revealSalary(this, '৳7,000')">৳••••••</td>
+                        </tr>
+                        <tr class="bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl">
+                            <td class="py-4 px-4 font-bold text-slate-800 rounded-l-2xl">10 Apr 2026</td>
+                            <td class="py-4 px-4 text-slate-500 font-medium">Loan EMI</td>
+                            <td class="py-4 px-4 font-black text-rose-600 rounded-r-2xl cursor-pointer" onclick="revealSalary(this, '৳2,500')">৳••••••</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+    (function() {
+        // Salary Reveal Logic
+        window.revealSalary = function(element, value) {
+            const valueElement = element.querySelector('.salary-value') || element;
+            if (valueElement.innerText.includes('•')) {
+                valueElement.innerText = value;
+                valueElement.classList.add('animate-in', 'fade-in', 'duration-300');
+            }
+        };
+
+        // Re-init Lucide icons
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    })();
+</script>

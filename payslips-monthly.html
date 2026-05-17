@@ -1,0 +1,439 @@
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    
+    <!-- TOP ROW: 3 CARDS -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Current Salary -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all group">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center border border-emerald-100">
+                    <i data-lucide="banknote" class="w-6 h-6 text-emerald-500"></i>
+                </div>
+                <span class="bg-emerald-100 text-emerald-600 text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-wider">+5% Growth</span>
+            </div>
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">This Month</p>
+            <div class="salary-reveal cursor-pointer group/reveal" onclick="revealSalary(this, '৳90,000')">
+                <h2 class="text-3xl font-black text-slate-900 salary-value">৳••••••</h2>
+                <p class="text-[10px] text-slate-400 mt-2 group-hover/reveal:text-emerald-500 transition-colors flex items-center gap-1">
+                    <i data-lucide="eye" class="w-3 h-3"></i> Click to reveal
+                </p>
+            </div>
+        </div>
+
+        <!-- Card 2: Salary Summary -->
+        <div class="bg-[#0f172a] rounded-[2rem] p-8 shadow-xl relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+            <div class="relative z-10">
+                <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-6">Salary Summary</p>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center cursor-pointer group/item" onclick="revealSalary(this, '৳88,500')">
+                        <span class="text-xs text-slate-400 font-bold">Monthly Avg</span>
+                        <span class="text-sm font-black text-white salary-value">৳••••••</span>
+                    </div>
+                    <div class="flex justify-between items-center cursor-pointer group/item" onclick="revealSalary(this, '৳1,080,000')">
+                        <span class="text-xs text-slate-400 font-bold">Yearly Total</span>
+                        <span class="text-sm font-black text-white salary-value">৳••••••</span>
+                    </div>
+                    <div class="flex justify-between items-center cursor-pointer group/item" onclick="revealSalary(this, '৳4,500,000')">
+                        <span class="text-xs text-slate-400 font-bold">Lifetime</span>
+                        <span class="text-sm font-black text-emerald-400 salary-value">৳••••••</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Last Payslip -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center border border-blue-100">
+                    <i data-lucide="file-check" class="w-6 h-6 text-blue-500"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-black text-slate-900">April 2026</h3>
+                    <span class="bg-emerald-100 text-emerald-600 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Paid</span>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 mb-6 leading-relaxed">Your latest payslip is ready for download. All deductions have been processed.</p>
+            <button onclick="downloadSlip('April-2026')" class="w-full py-3 bg-slate-50 text-slate-900 rounded-xl font-black text-xs hover:bg-slate-100 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i> Download PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- SECOND ROW: 2 CARDS (One is double width) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 4: Salary Filter -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+            <h3 class="text-sm font-black text-slate-900 mb-6 flex items-center gap-2">
+                <i data-lucide="filter" class="w-4 h-4 text-slate-400"></i> Filter Records
+            </h3>
+            <div class="space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <select class="bg-slate-50 border-none rounded-xl px-4 py-3 text-xs font-bold text-slate-700 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option>2026</option>
+                        <option>2025</option>
+                    </select>
+                    <select class="bg-slate-50 border-none rounded-xl px-4 py-3 text-xs font-bold text-slate-700 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option>April</option>
+                        <option>March</option>
+                    </select>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Date Range</p>
+                    <div class="flex items-center justify-between text-xs font-black text-slate-600">
+                        <span>Jan 01</span>
+                        <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        <span>Apr 30</span>
+                    </div>
+                </div>
+                <button class="w-full py-3 bg-blue-600 text-white rounded-xl font-black text-xs hover:bg-blue-700 transition-all shadow-lg shadow-blue-200">
+                    Apply Filter
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 5: Monthly Salary Trend -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm md:col-span-2">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-sm font-black text-slate-900">Monthly Salary Trend</h3>
+                <div class="flex gap-2">
+                    <div class="flex items-center gap-1">
+                        <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase">Earnings</span>
+                    </div>
+                </div>
+            </div>
+            <div class="h-40 flex items-end gap-4 px-4">
+                <div class="flex-1 bg-slate-50 rounded-t-xl h-[40%] relative group">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">৳85,000</div>
+                </div>
+                <div class="flex-1 bg-slate-50 rounded-t-xl h-[55%] relative group">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">৳88,000</div>
+                </div>
+                <div class="flex-1 bg-blue-500 rounded-t-xl h-[85%] relative group shadow-lg shadow-blue-100">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">৳90,000</div>
+                </div>
+                <div class="flex-1 bg-slate-50 rounded-t-xl h-[60%] relative group"></div>
+                <div class="flex-1 bg-slate-50 rounded-t-xl h-[75%] relative group"></div>
+                <div class="flex-1 bg-slate-50 rounded-t-xl h-[90%] relative group"></div>
+            </div>
+            <div class="flex justify-between mt-4 px-4 text-[10px] font-black text-slate-400 uppercase">
+                <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- THIRD ROW: 2 CARDS (One is triple width) -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <!-- Card 7: Payslip Table -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm lg:col-span-3 overflow-hidden">
+            <h3 class="text-sm font-black text-slate-900 mb-8">Recent Payslips</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-separate border-spacing-y-3">
+                    <thead>
+                        <tr class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                            <th class="pb-4 px-4">Month</th>
+                            <th class="pb-4 px-4">Basic Pay</th>
+                            <th class="pb-4 px-4">Net Salary</th>
+                            <th class="pb-4 px-4">Status</th>
+                            <th class="pb-4 px-4 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl">
+                            <td class="py-4 px-4 font-bold text-slate-800 rounded-l-2xl">April 2026</td>
+                            <td class="py-4 px-4 text-slate-500 font-medium cursor-pointer" onclick="revealSalary(this, '৳70,000')">৳••••••</td>
+                            <td class="py-4 px-4 font-black text-slate-900 cursor-pointer" onclick="revealSalary(this, '৳90,000')">৳••••••</td>
+                            <td class="py-4 px-4">
+                                <span class="bg-emerald-100 text-emerald-600 text-[10px] font-black px-2 py-1 rounded-lg uppercase">Paid</span>
+                            </td>
+                            <td class="py-4 px-4 text-right rounded-r-2xl">
+                                <button onclick="downloadSlip('April-2026')" class="p-2 hover:bg-white rounded-xl transition-colors text-slate-400 hover:text-blue-600">
+                                    <i data-lucide="download" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl">
+                            <td class="py-4 px-4 font-bold text-slate-800 rounded-l-2xl">March 2026</td>
+                            <td class="py-4 px-4 text-slate-500 font-medium cursor-pointer" onclick="revealSalary(this, '৳70,000')">৳••••••</td>
+                            <td class="py-4 px-4 font-black text-slate-900 cursor-pointer" onclick="revealSalary(this, '৳90,000')">৳••••••</td>
+                            <td class="py-4 px-4">
+                                <span class="bg-emerald-100 text-emerald-600 text-[10px] font-black px-2 py-1 rounded-lg uppercase">Paid</span>
+                            </td>
+                            <td class="py-4 px-4 text-right rounded-r-2xl">
+                                <button onclick="downloadSlip('March-2026')" class="p-2 hover:bg-white rounded-xl transition-colors text-slate-400 hover:text-blue-600">
+                                    <i data-lucide="download" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Card 8: Quick Actions & Overview -->
+        <div class="space-y-6">
+            <!-- Card 6: Yearly Overview Placeholder -->
+            <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+                <h3 class="text-sm font-black text-slate-900 mb-6">Yearly Overview</h3>
+                <div class="flex items-center gap-2 h-24">
+                    <div class="flex-1 bg-blue-100 rounded-lg h-[60%]"></div>
+                    <div class="flex-1 bg-blue-200 rounded-lg h-[80%]"></div>
+                    <div class="flex-1 bg-blue-600 rounded-lg h-[100%] shadow-lg shadow-blue-100"></div>
+                    <div class="flex-1 bg-blue-200 rounded-lg h-[70%]"></div>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-4 font-bold uppercase text-center">FY 2025-26 Progress</p>
+            </div>
+
+            <!-- Card 8: Quick Actions -->
+            <div class="bg-blue-600 rounded-[2rem] p-8 shadow-xl shadow-blue-200">
+                <h3 class="text-sm font-black text-white mb-6">Quick Actions</h3>
+                <div class="space-y-3">
+                    <button class="w-full py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl font-black text-xs transition-all flex items-center gap-3 px-4">
+                        <i data-lucide="archive" class="w-4 h-4"></i> Download All
+                    </button>
+                    <button class="w-full py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl font-black text-xs transition-all flex items-center gap-3 px-4">
+                        <i data-lucide="list" class="w-4 h-4"></i> View All Records
+                    </button>
+                    <button class="w-full py-3 bg-white text-blue-600 rounded-xl font-black text-xs transition-all flex items-center gap-3 px-4 shadow-lg">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SALARY INSIGHTS & GROWTH SECTION -->
+    <div class="pt-12 border-t border-slate-100">
+        <div class="flex items-center gap-3 mb-10">
+            <div class="w-2 h-10 bg-indigo-600 rounded-full"></div>
+            <h3 class="text-3xl font-black text-slate-900 tracking-tight">Salary Insights & Growth</h3>
+        </div>
+
+        <div class="space-y-12">
+            <!-- GROUP 1: Salary Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center border border-emerald-100">
+                            <i data-lucide="calendar" class="w-5 h-5 text-emerald-500"></i>
+                        </div>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Monthly Salary</p>
+                    </div>
+                    <div class="cursor-pointer" onclick="revealSalary(this, '৳90,000')">
+                        <h2 class="text-3xl font-black text-slate-900 salary-value">৳••••••</h2>
+                    </div>
+                </div>
+                <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center border border-blue-100">
+                            <i data-lucide="bar-chart" class="w-5 h-5 text-blue-500"></i>
+                        </div>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Yearly Salary</p>
+                    </div>
+                    <div class="cursor-pointer" onclick="revealSalary(this, '৳1,080,000')">
+                        <h2 class="text-3xl font-black text-slate-900 salary-value">৳••••••</h2>
+                    </div>
+                </div>
+                <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center border border-indigo-100">
+                            <i data-lucide="layers" class="w-5 h-5 text-indigo-500"></i>
+                        </div>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Lifetime Earnings</p>
+                    </div>
+                    <div class="cursor-pointer" onclick="revealSalary(this, '৳4,500,000')">
+                        <h2 class="text-3xl font-black text-slate-900 salary-value">৳••••••</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GROUP 2: Salary History -->
+            <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+                <div class="flex justify-between items-center mb-8">
+                    <h4 class="text-sm font-black text-slate-900">Salary History</h4>
+                    <div class="flex gap-3">
+                        <select class="bg-slate-50 border-none rounded-xl px-4 py-2 text-xs font-bold text-slate-700 focus:ring-2 focus:ring-blue-500 outline-none">
+                            <option>2026</option>
+                            <option>2025</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="overflow-x-auto max-h-[300px] overflow-y-auto custom-scrollbar">
+                    <table class="w-full text-left border-separate border-spacing-y-3">
+                        <thead>
+                            <tr class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                <th class="pb-4 px-4 sticky top-0 bg-white">Month</th>
+                                <th class="pb-4 px-4 sticky top-0 bg-white">Basic Pay</th>
+                                <th class="pb-4 px-4 sticky top-0 bg-white">Net Salary</th>
+                                <th class="pb-4 px-4 sticky top-0 bg-white">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <tr class="bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl">
+                                <td class="py-4 px-4 font-bold text-slate-800 rounded-l-2xl">April 2026</td>
+                                <td class="py-4 px-4 text-slate-500 font-medium cursor-pointer" onclick="revealSalary(this, '৳70,000')">৳••••••</td>
+                                <td class="py-4 px-4 font-black text-slate-900 cursor-pointer" onclick="revealSalary(this, '৳90,000')">৳••••••</td>
+                                <td class="py-4 px-4 rounded-r-2xl">
+                                    <span class="bg-emerald-100 text-emerald-600 text-[10px] font-black px-2 py-1 rounded-lg uppercase">Paid</span>
+                                </td>
+                            </tr>
+                            <tr class="bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl">
+                                <td class="py-4 px-4 font-bold text-slate-800 rounded-l-2xl">March 2026</td>
+                                <td class="py-4 px-4 text-slate-500 font-medium cursor-pointer" onclick="revealSalary(this, '৳70,000')">৳••••••</td>
+                                <td class="py-4 px-4 font-black text-slate-900 cursor-pointer" onclick="revealSalary(this, '৳90,000')">৳••••••</td>
+                                <td class="py-4 px-4 rounded-r-2xl">
+                                    <span class="bg-emerald-100 text-emerald-600 text-[10px] font-black px-2 py-1 rounded-lg uppercase">Paid</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- GROUP 3 & 4: Insights & Smart Tools -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Salary Increment (Current) -->
+                <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Current Increment</p>
+                    <div class="flex items-end gap-3">
+                        <h2 class="text-4xl font-black text-emerald-500">8%</h2>
+                        <div class="cursor-pointer mb-1" onclick="revealSalary(this, '+৳6,667')">
+                            <span class="text-sm font-bold text-slate-400 salary-value">+৳••••••</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yearly Trend -->
+                <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-6">Yearly Trend</p>
+                    <div class="flex items-end gap-2 h-16">
+                        <div class="flex-1 bg-slate-100 rounded-lg h-[40%]"></div>
+                        <div class="flex-1 bg-slate-100 rounded-lg h-[60%]"></div>
+                        <div class="flex-1 bg-blue-500 rounded-lg h-[100%]"></div>
+                    </div>
+                </div>
+
+                <!-- History Timeline -->
+                <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-6">Increment History</p>
+                    <div class="space-y-4">
+                        <div class="flex justify-between text-xs font-black">
+                            <span class="text-slate-400">2026</span>
+                            <span class="text-emerald-500">+10%</span>
+                        </div>
+                        <div class="flex justify-between text-xs font-black">
+                            <span class="text-slate-400">2025</span>
+                            <span class="text-blue-500">+7%</span>
+                        </div>
+                        <div class="flex justify-between text-xs font-black">
+                            <span class="text-slate-400">2024</span>
+                            <span class="text-slate-400">+5%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggestion -->
+                <div class="bg-white rounded-[2rem] p-8 border-2 border-indigo-500/20 shadow-xl shadow-indigo-500/5 lg:col-span-1">
+                    <h4 class="text-sm font-black text-slate-900 mb-4">Smart Suggestion</h4>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center cursor-pointer" onclick="revealSalary(this, '৳90,000')">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Current</span>
+                            <span class="text-xs font-black text-slate-700 salary-value">৳••••••</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Suggested</span>
+                            <span class="text-xs font-black text-emerald-500">+8%</span>
+                        </div>
+                        <div class="flex justify-between items-center cursor-pointer" onclick="revealSalary(this, '৳97,200')">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">New Salary</span>
+                            <span class="text-sm font-black text-indigo-600 salary-value">৳••••••</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] font-medium text-slate-500 italic">“Based on performance and market trend”</p>
+                </div>
+
+                <!-- Calculator -->
+                <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+                    <h4 class="text-sm font-black text-slate-900 mb-6 flex items-center gap-2">
+                        <i data-lucide="calculator" class="w-4 h-4 text-slate-400"></i> Calculator
+                    </h4>
+                    <div class="space-y-4">
+                        <input type="number" id="calc-current" placeholder="Current Salary" class="w-full px-4 py-3 bg-slate-50 border-none rounded-xl font-bold text-slate-800 text-xs outline-none">
+                        <input type="number" id="calc-percent" placeholder="Increment %" class="w-full px-4 py-3 bg-slate-50 border-none rounded-xl font-bold text-slate-800 text-xs outline-none">
+                        <div class="pt-4 border-t border-slate-50 cursor-pointer" onclick="revealSalary(this, document.getElementById('calc-result').getAttribute('data-value'))">
+                            <h3 id="calc-result" data-value="৳97,200" class="text-xl font-black text-indigo-600 salary-value">৳••••••</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison -->
+                <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+                    <h4 class="text-sm font-black text-slate-900 mb-6">Comparison</h4>
+                    <div class="space-y-6">
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-[10px] font-black uppercase">
+                                <span class="text-slate-400">Your Increment</span>
+                                <span class="text-blue-600">8%</span>
+                            </div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-600 rounded-full w-[80%]"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-[10px] font-black uppercase">
+                                <span class="text-slate-400">Company Avg</span>
+                                <span class="text-slate-600">6%</span>
+                            </div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-400 rounded-full w-[60%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+    (function() {
+        // Salary Reveal Logic
+        window.revealSalary = function(element, value) {
+            const valueElement = element.querySelector('.salary-value') || element;
+            if (valueElement.innerText.includes('•')) {
+                valueElement.innerText = value;
+                valueElement.classList.add('animate-in', 'fade-in', 'duration-300');
+            }
+        };
+
+        // Increment Calculator Logic
+        const calcCurrent = document.getElementById('calc-current');
+        const calcPercent = document.getElementById('calc-percent');
+        const calcResult = document.getElementById('calc-result');
+
+        function updateCalculation() {
+            const current = parseFloat(calcCurrent?.value) || 0;
+            const percent = parseFloat(calcPercent?.value) || 0;
+            const result = current + (current * (percent / 100));
+            
+            const formatted = '৳' + result.toLocaleString('en-IN');
+            if (calcResult) {
+                calcResult.setAttribute('data-value', formatted);
+                if (!calcResult.innerText.includes('•')) {
+                    calcResult.innerText = formatted;
+                }
+            }
+        }
+
+        if (calcCurrent && calcPercent) {
+            calcCurrent.addEventListener('input', updateCalculation);
+            calcPercent.addEventListener('input', updateCalculation);
+        }
+
+        // Re-init Lucide icons
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    })();
+</script>

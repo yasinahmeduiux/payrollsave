@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll App - Yasin Ahmed</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="main-style.css">
+
+    <!-- Loading Styles -->
+    <style>
+        /* Loading Spinner Overlay */
+        #page-loader {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        #page-loader.hidden-loader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Spinner Animation */
+        .loader-spinner {
+            width: 56px;
+            height: 56px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Skeleton Loading Shimmer */
+        .skeleton-loader {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 1rem;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Page Transition */
+        .page-transition-enter {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .page-transition-enter-active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        /* Subdomain Badge */
+        .subdomain-badge {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 50;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+            animation: slideInRight 0.5s ease;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 overflow-hidden font-sans">
+
+<!-- Page Loader Overlay -->
+<div id="page-loader">
+    <div class="loader-spinner mb-6"></div>
+    <p class="text-sm font-black text-slate-400 uppercase tracking-widest animate-pulse">Loading Content...</p>
+    <p id="loader-filename" class="text-[10px] font-bold text-slate-300 mt-2 uppercase tracking-wider"></p>
+</div>
+
+<!-- Subdomain Indicator (shows when accessed via subdomain) -->
+<div id="subdomain-indicator" class="subdomain-badge hidden">
+    <span id="subdomain-name"></span>
+</div>
+
+<div class="flex h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-[#0f172a] text-slate-300 flex flex-col border-r border-slate-800">
+
+        <!-- Logo -->
+        <div class="p-6 flex items-center gap-3">
+            <div class="bg-emerald-500 p-2 rounded-xl text-white">
+                <i data-lucide="layers"></i>
+            </div>
+            <span class="text-xl font-bold text-white">Payroll App</span>
+        </div>
+
+        <!-- User Profile & Switcher -->
+        <div class="relative group/user border-b border-slate-800/50">
+            <div id="user-profile-header" class="px-6 py-4 flex items-center gap-3 hover:bg-slate-800/30 transition-colors cursor-pointer">
+                <div id="sidebar-user-initials" class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center font-bold border border-emerald-500/20 shrink-0">
+                    SM
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between">
+                        <p id="sidebar-user-name" class="text-sm font-bold text-white truncate">Shihal Munim Hasan</p>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-hover/user:text-emerald-400 transition-transform"></i>
+                    </div>
+                    <p id="sidebar-user-id" class="text-[10px] text-slate-500 uppercase">Telenor ID: 989800</p>
+                </div>
+            </div>
+
+            <!-- User Switcher Dropdown -->
+            <div id="user-switcher-dropdown" class="hidden absolute left-4 right-4 top-full bg-[#1e293b] border border-slate-700 rounded-2xl shadow-2xl z-50 py-2 mt-1 animate-in fade-in slide-in-from-top-2 duration-200">
+                <p class="px-4 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-slate-700 mb-1">Switch Account</p>
+
+                <button onclick="switchUser(0)" class="w-full px-4 py-3 flex items-center gap-3 hover:bg-slate-700/50 transition-all text-left">
+                    <img src="https://i.pravatar.cc/300?u=989800" class="w-8 h-8 rounded-lg object-cover border border-emerald-500/20" alt="SM">
+                    <div>
+                        <p class="text-xs font-bold text-white">Shihal Munim Hasan</p>
+                        <p class="text-[9px] text-slate-500 uppercase">ID: 989800</p>
+                    </div>
+                </button>
+
+                <button onclick="switchUser(1)" class="w-full px-4 py-3 flex items-center gap-3 hover:bg-slate-700/50 transition-all text-left">
+                    <img src="https://i.pravatar.cc/300?u=989801" class="w-8 h-8 rounded-lg object-cover border border-blue-500/20" alt="MH">
+                    <div>
+                        <p class="text-xs font-bold text-white">Monahil Hossain</p>
+                        <p class="text-[9px] text-slate-500 uppercase">ID: 989801</p>
+                    </div>
+                </button>
+
+                <button onclick="switchUser(2)" class="w-full px-4 py-3 flex items-center gap-3 hover:bg-slate-700/50 transition-all text-left">
+                    <img src="https://i.pravatar.cc/300?u=989802" class="w-8 h-8 rounded-lg object-cover border border-indigo-500/20" alt="KM">
+                    <div>
+                        <p class="text-xs font-bold text-white">Khalid Mridha</p>
+                        <p class="text-[9px] text-slate-500 uppercase">ID: 989802</p>
+                    </div>
+                </button>
+
+                <div class="border-t border-slate-700 mt-1 pt-1">
+                    <a href="user-profile.html" class="nav-link w-full px-4 py-2 text-[10px] uppercase font-black text-slate-400 hover:text-white flex items-center gap-2" data-title="User Profile">
+                        <i data-lucide="user" class="w-3 h-3"></i> View Full Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto pb-6">
+
+            <a href="dashboard-summary.html" class="nav-link active" data-title="Financial Dashboard">
+                <i data-lucide="layout-dashboard" class="icon-home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="offers-benefits.html" class="nav-link" data-title="Offers & Benefits">
+                <i data-lucide="sparkles" class="icon-offers"></i>
+                <span>Offers & Benefits</span>
+            </a>
+
+            <!-- Payroll with Submenu -->
+            <div class="nav-group">
+                <button class="nav-link w-full justify-between group" data-toggle="submenu">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="file-text" class="icon-payslips"></i>
+                        <span>Payroll</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-aria-expanded:rotate-180"></i>
+                </button>
+                <div class="submenu hidden space-y-1 mt-1 ml-4 border-l border-slate-800 pl-2">
+                    <a href="payslips-combined.html" class="nav-link text-xs py-2" data-title="Monthly Overview">Monthly Overview</a>
+                    <a href="payslips-bonus.html" class="nav-link text-xs py-2" data-title="Bonus Records">Bonus Records</a>
+                </div>
+            </div>
+
+            <!-- Tax Management with Submenu -->
+            <div class="nav-group">
+                <button class="nav-link w-full justify-between group" data-toggle="submenu">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="shield-check" class="icon-tax"></i>
+                        <span>Tax Management</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-aria-expanded:rotate-180"></i>
+                </button>
+                <div class="submenu hidden space-y-1 mt-1 ml-4 border-l border-slate-800 pl-2">
+                    <a href="tax-current.html" class="nav-link text-xs py-2" data-title="Current Year Tax">Current Year</a>
+                    <a href="tax-previous.html" class="nav-link text-xs py-2" data-title="Previous Year Tax">See Previous Year</a>
+                    <a href="tax-ait.html" class="nav-link text-xs py-2" data-title="AIT Declaration">AIT Declaration</a>
+                    <a href="investment.html" class="nav-link text-xs py-2" data-title="Investment Declaration">Investment Declaration</a>
+                    <a href="tax-ack.html" class="nav-link text-xs py-2" data-title="Acknowledgement">Acknowledgement</a>
+                </div>
+            </div>
+
+            <!-- Retiral Benefits with Submenu -->
+            <div class="nav-group">
+                <button class="nav-link w-full justify-between group" data-toggle="submenu">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="piggy-bank" class="icon-retiral"></i>
+                        <span>Retiral Benefits</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-aria-expanded:rotate-180"></i>
+                </button>
+                <div class="submenu hidden space-y-1 mt-1 ml-4 border-l border-slate-800 pl-2">
+                    <a href="retiral-pf.html" class="nav-link text-xs py-2" data-title="Provident Fund">Provident Fund</a>
+                    <a href="retiral-gf.html" class="nav-link text-xs py-2" data-title="Gratuity fund">Gratuity fund</a>
+                </div>
+            </div>
+
+            <!-- Loan with Submenu -->
+            <div class="nav-group">
+                <button class="nav-link w-full justify-between group" data-toggle="submenu">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="banknote" class="icon-loan"></i>
+                        <span>Loan</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-aria-expanded:rotate-180"></i>
+                </button>
+                <div class="submenu hidden space-y-1 mt-1 ml-4 border-l border-slate-800 pl-2">
+                    <a href="loan-current.html" class="nav-link text-xs py-2" data-title="Current Loan">Current Loan</a>
+                    <a href="loan-apply.html" class="nav-link text-xs py-2" data-title="Apply for Loan">Apply for Loan</a>
+                    <a href="loan-topup.html" class="nav-link text-xs py-2" data-title="Loan Top Up">Loan Top Up</a>
+                    <a href="loan-settlement.html" class="nav-link text-xs py-2" data-title="Loan Settlement">Loan Settlement</a>
+                </div>
+            </div>
+
+            <a href="salaryinsights.html" class="nav-link" data-title="Salary Insights">
+                <i data-lucide="trending-up" class="icon-insights"></i>
+                <span>Salary Insights</span>
+            </a>
+
+            <!-- Bottom Section -->
+            <div class="pt-4 mt-4 border-t border-slate-800/50 space-y-1">
+                <p class="px-4 text-[10px] font-bold text-slate-500 uppercase mb-2">Actions</p>
+                <a href="upload.html" id="nav-link-upload" class="nav-link hidden" data-title="Uploads">
+                    <i data-lucide="upload-cloud" class="icon-upload"></i>
+                    <span>Uploads</span>
+                </a>
+
+                <a href="approval.html" id="nav-link-approval" class="nav-link hidden" data-title="Approvals">
+                    <i data-lucide="check-square" class="icon-approval"></i>
+                    <span>Approvals</span>
+                </a>
+            </div>
+
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 flex flex-col min-w-0 bg-white">
+
+        <!-- Header -->
+        <header class="h-20 bg-white border-b border-slate-100 px-8 flex items-center justify-between sticky top-0 z-30">
+            <div class="flex items-center gap-4">
+                <button class="lg:hidden p-2 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+                <h1 id="page-header-title" class="text-2xl font-black text-slate-900 tracking-tighter uppercase italic">Financial <span class="text-indigo-600 underline border-indigo-600/20">Dashboard</span></h1>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-2xl border border-slate-100">
+                    <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                    <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">System Online</span>
+                </div>
+                <button class="relative p-2 text-slate-500 hover:text-indigo-600 transition-colors">
+                    <i data-lucide="bell" class="w-6 h-6"></i>
+                    <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content -->
+        <div id="main-view" class="flex-1 overflow-y-auto p-10 custom-scrollbar scroll-smooth">
+            <!-- Content loaded via app-controller.js -->
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Scripts -->
+<script src="app-controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<div class="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm">
+
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h2 class="text-xl font-bold text-slate-800">Earnings Summary</h2>
+            <p class="text-xs text-slate-400">
+                View and download your monthly payment records
+            </p>
+        </div>
+
+        <button class="bg-emerald-50 text-[#50b987] px-4 py-2 rounded-xl text-xs font-bold hover:bg-emerald-100 flex items-center gap-2">
+            <i data-lucide="archive"></i> Download All
+        </button>
+    </div>
+
+    <table class="table align-middle">
+        <thead class="text-slate-400 text-[10px] uppercase font-black">
+            <tr>
+                <th>Month</th>
+                <th>Basic Pay</th>
+                <th>Net Salary</th>
+                <th class="text-center">Status</th>
+                <th class="text-end">Action</th>
+            </tr>
+        </thead>
+
+        <tbody class="text-sm">
+            <tr>
+                <td>April 2026</td>
+                <td>৳70,000</td>
+                <td class="font-bold">৳90,000</td>
+                <td class="text-center">
+                    <span class="bg-emerald-100 text-emerald-600 px-2 py-1 rounded-full text-xs">
+                        PAID
+                    </span>
+                </td>
+                <td class="text-end">
+                    <button onclick="downloadSlip('April-2026')" class="p-2 hover:bg-slate-100 rounded">
+                        <i data-lucide="download"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>March 2026</td>
+                <td>৳70,000</td>
+                <td class="font-bold">৳90,000</td>
+                <td class="text-center">
+                    <span class="bg-emerald-100 text-emerald-600 px-2 py-1 rounded-full text-xs">
+                        PAID
+                    </span>
+                </td>
+                <td class="text-end">
+                    <button onclick="downloadSlip('March-2026')" class="p-2 hover:bg-slate-100 rounded">
+                        <i data-lucide="download"></i>
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td>February 2026</td>
+                <td>৳70,000</td>
+                <td class="font-bold">৳88,500</td>
+                <td class="text-center">
+                    <span class="bg-emerald-100 text-emerald-600 px-2 py-1 rounded-full text-xs">
+                        PAID
+                    </span>
+                </td>
+                <td class="text-end">
+                    <button onclick="downloadSlip('February-2026')" class="p-2 hover:bg-slate-100 rounded">
+                        <i data-lucide="download"></i>
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>

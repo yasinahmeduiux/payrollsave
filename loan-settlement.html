@@ -1,0 +1,194 @@
+<!-- SECTION 3: LOAN SETTLEMENT -->
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Current Loan Summary Card -->
+        <div class="lg:col-span-2 bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-sm">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center border border-amber-100">
+                    <i data-lucide="calculator" class="w-6 h-6 text-amber-500"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-black text-slate-900">Settlement Summary</h3>
+                    <p class="text-xs font-medium text-slate-500">Review your outstanding balance before settlement</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-rose-50 rounded-[2rem] border border-rose-100">
+                    <p class="text-[10px] font-black text-rose-600 uppercase mb-2">Remaining Loan</p>
+                    <p class="text-xl font-black text-rose-700 cursor-pointer" onclick="revealSalary(this, '৳1,15,000')">৳••••••</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+                    <p class="text-[10px] font-black text-slate-400 uppercase mb-2">Total Paid</p>
+                    <p class="text-xl font-black text-slate-900 cursor-pointer" onclick="revealSalary(this, '৳85,000')">৳••••••</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+                    <p class="text-[10px] font-black text-slate-400 uppercase mb-2">Installments Left</p>
+                    <p class="text-xl font-black text-slate-900">14 Months</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settlement Preview Card -->
+        <div class="bg-indigo-900 rounded-[2.5rem] p-8 text-white relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/20 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+            <div class="relative z-10">
+                <h3 class="text-sm font-black mb-8 uppercase tracking-widest text-indigo-300">New Balance Preview</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] font-black text-indigo-400 uppercase">Current</span>
+                        <span class="text-sm font-black cursor-pointer" onclick="revealSalary(this, '৳1,15,000')">৳••••••</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] font-black text-indigo-400 uppercase">Settlement</span>
+                        <span id="settle-preview-amount" class="text-sm font-black text-emerald-400">- ৳0</span>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex justify-between items-center">
+                        <span class="text-[10px] font-black text-indigo-300 uppercase">New Remaining</span>
+                        <span id="settle-preview-new" class="text-xl font-black cursor-pointer" onclick="revealSalary(this, '৳1,15,000')">৳••••••</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Settlement Options Card -->
+        <div class="lg:col-span-2 bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-sm">
+            <h3 class="text-sm font-black text-slate-900 mb-8">Settlement Options</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Option A: Full -->
+                <div onclick="selectSettlement('full')" id="opt-full" class="p-8 border-2 border-slate-100 rounded-[2rem] cursor-pointer hover:border-indigo-200 transition-all group">
+                    <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-indigo-50 transition-all">
+                        <i data-lucide="check-square" class="w-5 h-5 text-slate-400 group-hover:text-indigo-500"></i>
+                    </div>
+                    <h4 class="text-lg font-black text-slate-900 mb-2">Full Settlement</h4>
+                    <p class="text-xs font-medium text-slate-500 mb-6">Pay the entire remaining balance of <span class="font-black text-indigo-600">৳1,15,000</span> at once.</p>
+                </div>
+
+                <!-- Option B: Partial -->
+                <div onclick="selectSettlement('partial')" id="opt-partial" class="p-8 border-2 border-slate-100 rounded-[2rem] cursor-pointer hover:border-indigo-200 transition-all group">
+                    <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-indigo-50 transition-all">
+                        <i data-lucide="minus-square" class="w-5 h-5 text-slate-400 group-hover:text-indigo-500"></i>
+                    </div>
+                    <h4 class="text-lg font-black text-slate-900 mb-2">Partial Settlement</h4>
+                    <p class="text-xs font-medium text-slate-500 mb-6">Pay a specific amount to reduce your principal balance.</p>
+                    <div id="partial-input-container" class="hidden animate-in fade-in slide-in-from-top-2">
+                        <input type="number" id="partial-amount" placeholder="Enter amount" class="w-full px-4 py-3 bg-slate-50 border-none rounded-xl font-bold text-slate-800 text-xs outline-none focus:ring-2 focus:ring-indigo-500" oninput="updateSettlePreview()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <button onclick="handleSettlementSubmit()" class="w-full py-4 bg-slate-900 text-white rounded-2xl font-black text-sm hover:bg-slate-800 transition-all shadow-xl">
+                    Confirm Settlement
+                </button>
+            </div>
+        </div>
+
+        <!-- Settlement History Card -->
+        <div class="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm overflow-hidden">
+            <h3 class="text-sm font-black text-slate-900 mb-8">Settlement History</h3>
+            <div class="space-y-4">
+                <div class="p-4 bg-slate-50 rounded-2xl flex justify-between items-center">
+                    <div>
+                        <p class="text-[10px] font-black text-slate-400 uppercase">Partial Settle</p>
+                        <p class="text-xs font-bold text-slate-700">15 Jan 2026</p>
+                    </div>
+                    <p class="text-sm font-black text-emerald-600 cursor-pointer" onclick="revealSalary(this, '৳25,000')">৳••••••</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-2xl flex justify-between items-center">
+                    <div>
+                        <p class="text-[10px] font-black text-slate-400 uppercase">Initial Loan</p>
+                        <p class="text-xs font-bold text-slate-700">01 Oct 2025</p>
+                    </div>
+                    <p class="text-sm font-black text-slate-900 cursor-pointer" onclick="revealSalary(this, '৳2,00,000')">৳••••••</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message (Hidden) -->
+    <div id="settle-success-msg" class="hidden p-6 bg-emerald-50 rounded-[2rem] border border-emerald-100 flex items-center gap-4 animate-in zoom-in-95 duration-300">
+        <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-500"></i>
+        </div>
+        <div>
+            <h4 class="text-sm font-black text-emerald-900 mb-1">Settlement Successful</h4>
+            <p class="text-xs text-emerald-700 leading-relaxed">Your settlement request has been processed. The new balance will reflect in your next payslip.</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+    (function() {
+        // Salary Reveal Logic
+        window.revealSalary = function(element, value) {
+            const valueElement = element.querySelector('.salary-value') || element;
+            if (valueElement.innerText.includes('•')) {
+                valueElement.innerText = value;
+                valueElement.classList.add('animate-in', 'fade-in', 'duration-300');
+            }
+        };
+
+        let selectedType = null;
+        const remainingBalance = 115000;
+
+        window.selectSettlement = function(type) {
+            selectedType = type;
+            
+            // UI Updates
+            document.getElementById('opt-full').classList.remove('border-indigo-500', 'bg-indigo-50/30');
+            document.getElementById('opt-partial').classList.remove('border-indigo-500', 'bg-indigo-50/30');
+            document.getElementById('partial-input-container').classList.add('hidden');
+
+            if (type === 'full') {
+                document.getElementById('opt-full').classList.add('border-indigo-500', 'bg-indigo-50/30');
+                document.getElementById('partial-amount').value = remainingBalance;
+            } else {
+                document.getElementById('opt-partial').classList.add('border-indigo-500', 'bg-indigo-50/30');
+                document.getElementById('partial-input-container').classList.remove('hidden');
+                document.getElementById('partial-amount').value = '';
+            }
+            updateSettlePreview();
+        };
+
+        window.updateSettlePreview = function() {
+            const amount = parseFloat(document.getElementById('partial-amount').value) || 0;
+            const newBalance = Math.max(0, remainingBalance - amount);
+
+            document.getElementById('settle-preview-amount').innerText = '- ৳' + amount.toLocaleString();
+            document.getElementById('settle-preview-new').innerText = '৳' + newBalance.toLocaleString();
+            
+            // Reset reveal if needed
+            const newBalEl = document.getElementById('settle-preview-new');
+            newBalEl.classList.remove('salary-value'); // Don't mask preview
+        };
+
+        window.handleSettlementSubmit = function() {
+            const amount = parseFloat(document.getElementById('partial-amount').value) || 0;
+            if (amount <= 0) {
+                alert('Please select a settlement option or enter an amount.');
+                return;
+            }
+            if (amount > remainingBalance) {
+                alert('Settlement amount cannot exceed remaining balance.');
+                return;
+            }
+
+            console.log('Settlement Processed:', amount);
+            document.getElementById('settle-success-msg').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('settle-success-msg').classList.add('hidden');
+            }, 5000);
+        };
+
+        // Initialize Lucide
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    })();
+</script>

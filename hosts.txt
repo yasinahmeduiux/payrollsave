@@ -1,0 +1,33 @@
+# Payroll App - Local Subdomain Configuration
+# Add these entries to your /etc/hosts (Mac/Linux) or C:\Windows\System32\drivers\etc\hosts (Windows)
+# Then access the app via subdomains like http://tax.localhost:3000
+
+127.0.0.1 localhost
+127.0.0.1 home.localhost
+127.0.0.1 dashboard.localhost
+127.0.0.1 profile.localhost
+127.0.0.1 payroll.localhost
+127.0.0.1 payslips.localhost
+127.0.0.1 payslips-monthly.localhost
+127.0.0.1 payslips-bonus.localhost
+127.0.0.1 payslips-deductions.localhost
+127.0.0.1 tax.localhost
+127.0.0.1 tax-current.localhost
+127.0.0.1 tax-previous.localhost
+127.0.0.1 tax-ait.localhost
+127.0.0.1 tax-ack.localhost
+127.0.0.1 investment.localhost
+127.0.0.1 retiral.localhost
+127.0.0.1 retiral-pf.localhost
+127.0.0.1 retiral-gf.localhost
+127.0.0.1 loan.localhost
+127.0.0.1 loan-current.localhost
+127.0.0.1 loan-apply.localhost
+127.0.0.1 loan-topup.localhost
+127.0.0.1 loan-settlement.localhost
+127.0.0.1 offers.localhost
+127.0.0.1 benefits.localhost
+127.0.0.1 salary.localhost
+127.0.0.1 insights.localhost
+127.0.0.1 upload.localhost
+127.0.0.1 approval.localhost

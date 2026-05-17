@@ -1,0 +1,233 @@
+<!-- SECTION 2: APPLY FOR LOAN -->
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Loan Eligibility Card -->
+        <div class="lg:col-span-2 bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-sm">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center border border-indigo-100">
+                    <i data-lucide="check-circle" class="w-6 h-6 text-indigo-600"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-black text-slate-900">Loan Eligibility</h3>
+                    <p class="text-xs font-medium text-slate-500">Based on your current Provident Fund savings</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+                <div class="p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+                    <p class="text-[10px] font-black text-slate-400 uppercase mb-2">Total PF Savings</p>
+                    <p class="text-xl font-black text-slate-900 cursor-pointer" onclick="revealSalary(this, '৳8,45,000')">৳••••••</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+                    <p class="text-[10px] font-black text-slate-400 uppercase mb-2">Eligible (80%)</p>
+                    <p class="text-xl font-black text-indigo-600 cursor-pointer" onclick="revealSalary(this, '৳6,76,000')">৳••••••</p>
+                </div>
+                <div class="p-6 bg-emerald-50 rounded-[2rem] border border-emerald-100">
+                    <p class="text-[10px] font-black text-emerald-600 uppercase mb-2">Max Limit</p>
+                    <p class="text-xl font-black text-emerald-700 cursor-pointer" onclick="revealSalary(this, '৳6,76,000')">৳••••••</p>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex justify-between items-center text-xs font-bold text-slate-600">
+                    <span>Company Contribution (10%)</span>
+                    <span class="cursor-pointer" onclick="revealSalary(this, '৳4,22,500')">৳••••••</span>
+                </div>
+                <div class="flex justify-between items-center text-xs font-bold text-slate-600">
+                    <span>Employee Contribution (10%)</span>
+                    <span class="cursor-pointer" onclick="revealSalary(this, '৳4,22,500')">৳••••••</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interest Rate Card -->
+        <div class="bg-indigo-900 rounded-[2.5rem] p-8 text-white relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/20 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+            <div class="relative z-10">
+                <h3 class="text-sm font-black mb-8 uppercase tracking-widest text-indigo-300">Current Interest Rate</h3>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-6xl font-black">9.0</span>
+                    <span class="text-2xl font-black text-indigo-400">%</span>
+                </div>
+                <p class="text-[10px] font-bold text-indigo-400 mt-2 uppercase tracking-widest">Per Annum (Reducing Balance)</p>
+            </div>
+            <div class="mt-8 p-4 bg-white/10 rounded-2xl border border-white/10 relative z-10">
+                <p class="text-[10px] font-medium text-indigo-100 leading-relaxed italic">"Lowest rates for employees compared to market standards."</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Loan Application Form Card -->
+        <div class="lg:col-span-2 bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-sm">
+            <h3 class="text-sm font-black text-slate-900 mb-8">Application Form</h3>
+            <form id="loan-apply-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-slate-400 uppercase ml-1">Loan Amount (৳)</label>
+                        <input type="number" id="apply-amount" required placeholder="Enter amount" class="w-full px-5 py-4 bg-slate-50 border-none rounded-2xl font-bold text-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" oninput="calculateLoanPreview()">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-slate-400 uppercase ml-1">Loan Type</label>
+                        <select required class="w-full px-5 py-4 bg-slate-50 border-none rounded-2xl font-bold text-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option>Personal Loan</option>
+                            <option>Home Construction</option>
+                            <option>Medical Emergency</option>
+                            <option>Education</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-slate-400 uppercase ml-1">Duration (Months)</label>
+                        <select id="apply-duration" required class="w-full px-5 py-4 bg-slate-50 border-none rounded-2xl font-bold text-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" onchange="calculateLoanPreview()">
+                            <option value="12">12 Months</option>
+                            <option value="24" selected>24 Months</option>
+                            <option value="36">36 Months</option>
+                            <option value="48">48 Months</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-slate-400 uppercase ml-1">Reason for Loan</label>
+                        <input type="text" required placeholder="Brief reason" class="w-full px-5 py-4 bg-slate-50 border-none rounded-2xl font-bold text-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+                
+                <button type="button" onclick="showLoanConfirmation()" class="w-full py-4 bg-indigo-600 text-white rounded-2xl font-black text-sm hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-100">
+                    Submit Application
+                </button>
+            </form>
+        </div>
+
+        <!-- Loan Preview Card -->
+        <div class="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm flex flex-col justify-between">
+            <div>
+                <h3 class="text-sm font-black text-slate-900 mb-8">Loan Preview</h3>
+                <div class="space-y-6">
+                    <div class="p-4 bg-slate-50 rounded-2xl">
+                        <p class="text-[10px] font-black text-slate-400 uppercase mb-1">Monthly Installment (EMI)</p>
+                        <p id="preview-emi" class="text-2xl font-black text-indigo-600">৳0</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-black text-slate-400 uppercase">Total Payable</span>
+                            <span id="preview-total" class="text-sm font-black text-slate-900">৳0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-black text-slate-400 uppercase">Total Interest</span>
+                            <span id="preview-interest" class="text-sm font-black text-slate-900">৳0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 p-4 bg-amber-50 rounded-2xl border border-amber-100 flex items-start gap-3">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+                <p class="text-[10px] font-bold text-amber-700 leading-relaxed">EMI will be automatically deducted from your monthly salary.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Popup UI (Hidden) -->
+    <div id="loan-confirm-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
+        <div class="bg-white rounded-[2.5rem] p-10 max-w-md w-full shadow-2xl animate-in zoom-in-95 duration-300">
+            <div class="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center mb-6 mx-auto">
+                <i data-lucide="file-text" class="w-10 h-10 text-indigo-600"></i>
+            </div>
+            <h3 class="text-2xl font-black text-slate-900 text-center mb-2">Confirm Application</h3>
+            <p class="text-sm font-medium text-slate-500 text-center mb-8">Please review your loan details before final submission.</p>
+            
+            <div class="space-y-4 mb-8">
+                <div class="flex justify-between text-sm">
+                    <span class="font-bold text-slate-400">Amount:</span>
+                    <span id="modal-amount" class="font-black text-slate-900">৳0</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="font-bold text-slate-400">Duration:</span>
+                    <span id="modal-duration" class="font-black text-slate-900">0 Months</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="font-bold text-slate-400">Monthly EMI:</span>
+                    <span id="modal-emi" class="font-black text-indigo-600">৳0</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="closeLoanConfirmation()" class="py-4 bg-slate-50 text-slate-600 rounded-2xl font-black text-xs hover:bg-slate-100 transition-all">
+                    Cancel
+                </button>
+                <button onclick="submitLoanApplication()" class="py-4 bg-indigo-600 text-white rounded-2xl font-black text-xs hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100">
+                    Confirm & Submit
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+    (function() {
+        // Salary Reveal Logic
+        window.revealSalary = function(element, value) {
+            const valueElement = element.querySelector('.salary-value') || element;
+            if (valueElement.innerText.includes('•')) {
+                valueElement.innerText = value;
+                valueElement.classList.add('animate-in', 'fade-in', 'duration-300');
+            }
+        };
+
+        // Loan Preview Calculation
+        window.calculateLoanPreview = function() {
+            const amount = parseFloat(document.getElementById('apply-amount').value) || 0;
+            const duration = parseInt(document.getElementById('apply-duration').value) || 24;
+            const rate = 0.09; // 9% P.A.
+
+            if (amount > 0) {
+                // Simple EMI calculation (Reducing balance approximation)
+                const monthlyRate = rate / 12;
+                const emi = (amount * monthlyRate * Math.pow(1 + monthlyRate, duration)) / (Math.pow(1 + monthlyRate, duration) - 1);
+                const totalPayable = emi * duration;
+                const totalInterest = totalPayable - amount;
+
+                document.getElementById('preview-emi').innerText = '৳' + Math.round(emi).toLocaleString();
+                document.getElementById('preview-total').innerText = '৳' + Math.round(totalPayable).toLocaleString();
+                document.getElementById('preview-interest').innerText = '৳' + Math.round(totalInterest).toLocaleString();
+            } else {
+                document.getElementById('preview-emi').innerText = '৳0';
+                document.getElementById('preview-total').innerText = '৳0';
+                document.getElementById('preview-interest').innerText = '৳0';
+            }
+        };
+
+        // Modal Handlers
+        window.showLoanConfirmation = function() {
+            const amount = document.getElementById('apply-amount').value;
+            if (!amount) {
+                alert('Please enter a loan amount');
+                return;
+            }
+            
+            document.getElementById('modal-amount').innerText = '৳' + parseInt(amount).toLocaleString();
+            document.getElementById('modal-duration').innerText = document.getElementById('apply-duration').value + ' Months';
+            document.getElementById('modal-emi').innerText = document.getElementById('preview-emi').innerText;
+            
+            document.getElementById('loan-confirm-modal').classList.remove('hidden');
+        };
+
+        window.closeLoanConfirmation = function() {
+            document.getElementById('loan-confirm-modal').classList.add('hidden');
+        };
+
+        window.submitLoanApplication = function() {
+            console.log('Loan Application Submitted');
+            alert('Your loan application has been submitted for approval.');
+            closeLoanConfirmation();
+            document.getElementById('loan-apply-form').reset();
+            calculateLoanPreview();
+        };
+
+        // Initialize Lucide
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    })();
+</script>

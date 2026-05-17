@@ -1,0 +1,181 @@
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom duration-500 pb-10">
+
+    <!-- Header Section -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+            <h2 class="text-3xl font-black text-slate-900 tracking-tighter uppercase italic leading-none">Investment <span class="text-indigo-600">Declaration</span></h2>
+            <p class="text-slate-400 font-bold text-[10px] uppercase tracking-[0.2em] mt-2">Declare your investments to optimize tax deductions for FY 2026</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="px-3 py-1 bg-amber-50 text-amber-600 text-[10px] font-black rounded-full uppercase tracking-widest border border-amber-100">Submission Window Open</span>
+        </div>
+    </div>
+
+    <!-- Main Workflow Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left: Form Section -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- Step 1: Add Investment -->
+            <div class="bg-white p-8 rounded-[3rem] shadow-sm border border-slate-100">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-indigo-50 p-3 rounded-2xl text-indigo-600">
+                            <i data-lucide="plus-circle"></i>
+                        </div>
+                        <h3 class="text-lg font-black text-slate-900 uppercase italic">Add Investment</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Investment Type</label>
+                        <select class="w-full bg-slate-50 border border-slate-100 rounded-2xl py-3 px-4 font-bold text-slate-900 focus:outline-none focus:border-indigo-600 transition-all appearance-none cursor-pointer">
+                            <option>Life Insurance Premium</option>
+                            <option>Home Loan Interest</option>
+                            <option>Mutual Funds / DPS</option>
+                            <option>Govt. Savings Certificate</option>
+                            <option>Donations (Charity)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Proposed Amount (৳)</label>
+                        <input type="number" placeholder="Enter amount" class="w-full bg-slate-50 border border-slate-100 rounded-2xl py-3 px-4 font-bold text-slate-900 focus:outline-none focus:border-indigo-600 transition-all">
+                    </div>
+                </div>
+
+                <!-- Step 2: Upload Proof -->
+                <div class="mt-8 space-y-4">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Step 02: Upload Proof Documents</label>
+                    <div class="border-2 border-dashed border-slate-200 rounded-[2rem] p-8 flex flex-col items-center justify-center text-center group hover:border-indigo-600/30 transition-all cursor-pointer bg-slate-50/50">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm mb-3 group-hover:scale-110 transition-transform">
+                            <i data-lucide="upload-cloud" class="w-6 h-6 text-slate-400 group-hover:text-indigo-600 transition-colors"></i>
+                        </div>
+                        <p class="text-sm font-bold text-slate-600">Drag and drop receipts or <span class="text-indigo-600">browse</span></p>
+                        <p class="text-[10px] text-slate-400 uppercase font-black tracking-widest mt-1">PDF, JPG up to 5MB</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-slate-50 flex items-center justify-end gap-4">
+                    <button class="px-8 py-4 bg-slate-900 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-all shadow-xl shadow-slate-900/10">
+                        Save to List
+                    </button>
+                </div>
+            </div>
+
+            <!-- List of Current Declarations -->
+            <div class="bg-slate-50 rounded-[3rem] p-8 border border-slate-100 italic">
+                <h4 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Active Declarations (FY 2026)</h4>
+                <div class="space-y-3">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center border border-blue-100">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-black text-slate-900 uppercase">Life Insurance Premium</p>
+                                <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Document: verified_receipt.pdf</p>
+                            </div>
+                        </div>
+                        <p class="font-black text-slate-900 tracking-tighter">৳ 45,000</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right: Summary & Stats -->
+        <div class="space-y-6">
+            
+            <!-- Summary Card -->
+            <div class="bg-[#0f172a] p-8 rounded-[3rem] shadow-2xl text-white border border-slate-800">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="bg-emerald-500/20 p-3 rounded-2xl text-emerald-400 border border-emerald-500/20">
+                        <i data-lucide="calculator"></i>
+                    </div>
+                    <h3 class="text-lg font-black tracking-tighter uppercase italic">Tax Saving Calc</h3>
+                </div>
+
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">Total Investment</p>
+                        <p class="font-black text-xl tracking-tighter italic">৳ 45,000</p>
+                    </div>
+                    <div class="flex items-center justify-between pb-4 border-b border-white/5">
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">Max Limit (Eligible)</p>
+                        <p class="font-black text-xs text-emerald-400 tracking-tighter">UNLIMITED</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4">
+                        <div>
+                            <p class="text-[10px] text-amber-300 font-black uppercase tracking-[0.2em] mb-1 leading-none">Est. Monthly Saving</p>
+                            <h4 class="text-3xl font-black text-white italic tracking-tighter">৳ 1,250</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status & Action -->
+                <div class="space-y-4 pt-8 border-t border-white/5">
+                    <div class="flex items-center justify-between">
+                         <span class="text-[10px] font-black text-emerald-400 uppercase tracking-widest flex items-center gap-2">
+                             <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                             Draft Ready
+                         </span>
+                    </div>
+                    <button class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-all shadow-xl shadow-indigo-500/20">
+                        Submit Final Declaration
+                    </button>
+                </div>
+            </div>
+
+            <!-- Guidelines -->
+            <div class="bg-slate-50 p-8 rounded-[3rem] border border-slate-100">
+                <i data-lucide="info" class="w-5 h-5 text-indigo-600 mb-4"></i>
+                <h4 class="text-xs font-black text-slate-900 uppercase mb-2">Policy Guidelines</h4>
+                <p class="text-[11px] text-slate-500 font-medium leading-relaxed italic">
+                    Investment declarations must be submitted before the 20th of each month for current cycle consideration. Proof of investment is mandatory for final tax rebate calculations according to NBR 2026 standards.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Confirmation / Success View (Hidden by default) -->
+    <div id="confirmation-view" class="hidden fixed inset-0 z-50 flex items-center justify-center p-6 bg-slate-950/80 backdrop-blur-xl animate-in fade-in duration-300">
+        <div class="bg-white rounded-[4rem] p-12 max-w-lg w-full text-center shadow-2xl animate-in zoom-in-95 duration-500">
+            <div class="w-24 h-24 bg-emerald-50 text-emerald-600 rounded-[2rem] flex items-center justify-center mx-auto mb-8 border border-emerald-100">
+                <i data-lucide="check-circle" class="w-12 h-12"></i>
+            </div>
+            <h2 class="text-4xl font-black text-slate-900 tracking-tighter uppercase italic mb-4">Declaration <br><span class="text-indigo-600">Submitted</span></h2>
+            <p class="text-slate-500 font-medium mb-10 leading-relaxed italic">Your investment declaration for FY 2026 has been successfully logged. The payroll team will verify your proofs within 48 business hours.</p>
+            <div class="bg-slate-50 p-6 rounded-[2rem] border border-slate-100 mb-10">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Confirmation ID</p>
+                <p class="text-xl font-black text-slate-900 font-mono">INV-2026-X8B2</p>
+            </div>
+            <button onclick="document.getElementById('confirmation-view').classList.add('hidden')" class="w-full py-4 bg-slate-900 text-white rounded-3xl text-sm font-black uppercase tracking-widest hover:bg-slate-800 transition-all">
+                Return to Finance
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Simple mock logic for final button click since it's vanilla JS
+    window.onload = () => {
+        const submitBtn = document.querySelector('button:contains("Submit Final")') || document.querySelectorAll('button')[2]; 
+        // Note: contains is not native, using index for now or smarter selector
+        // Let's just add an ID
+    };
+    
+    // Direct trigger for demo purposes when clicking the main button
+    document.querySelectorAll('button').forEach(btn => {
+        if(btn.innerText.includes('SUBMIT FINAL')) {
+            btn.onclick = () => {
+                document.getElementById('confirmation-view').classList.remove('hidden');
+                if(window.lucide) lucide.createIcons();
+            }
+        }
+    });
+</script>

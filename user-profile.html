@@ -1,0 +1,188 @@
+<!-- PROFILE PAGE CONTENT -->
+<div class="max-w-6xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
+    
+    <!-- Header Section: Avatar & Info -->
+    <div class="relative bg-white rounded-[2.5rem] shadow-sm border border-slate-100 mb-8 p-10 md:p-16">
+        <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+            <!-- Profile Image (Avatar) -->
+            <div class="relative group shrink-0">
+                <div class="w-40 h-40 md:w-48 md:h-48 rounded-full border-[6px] border-slate-50 overflow-hidden shadow-xl bg-white">
+                    <img id="avatar-preview" src="https://picsum.photos/seed/asif/300/300" alt="Profile" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Profile Essential Info -->
+            <div class="flex-1 text-center md:text-left">
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-4">
+                    <span class="px-4 py-1.5 bg-emerald-500/10 text-emerald-600 rounded-full border border-emerald-500/20 text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        Verified Employee
+                    </span>
+                    <span class="px-4 py-1.5 bg-blue-500/10 text-blue-600 rounded-full border border-blue-500/20 text-xs font-black uppercase tracking-widest">
+                        Digital Analytics
+                    </span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-2 italic uppercase underline decoration-slate-200 decoration-4">
+                    Corporate Profile
+                </h1>
+                <p class="text-slate-400 font-bold text-xs uppercase tracking-widest">
+                    Employee Information & Digital Records
+                </p>
+            </div>
+            
+            <!-- Header Actions -->
+            <div class="flex gap-3 self-center md:self-end">
+                <button class="flex items-center gap-2 px-6 py-3 rounded-2xl border border-slate-200 text-slate-600 font-black text-[10px] uppercase tracking-widest hover:bg-slate-50 transition-all">
+                    <i data-lucide="share-2" class="w-4 h-4"></i> Share
+                </button>
+                <button class="flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 text-white font-black text-[10px] uppercase tracking-widest hover:bg-slate-800 transition-all shadow-xl shadow-slate-200">
+                    <i data-lucide="edit-2" class="w-4 h-4"></i> Edit Profile
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Information Grid -->
+    <div class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-slate-100 relative overflow-hidden">
+        
+        <!-- Subtle Background Pattern -->
+        <div class="absolute inset-0 opacity-[0.02] pointer-events-none select-none">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="profile-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#profile-grid)" />
+            </svg>
+        </div>
+
+        <div class="relative z-10 space-y-16">
+            
+            <!-- Section: Personal Information -->
+            <section>
+                <div class="flex items-center gap-3 mb-10">
+                    <div class="w-1.5 h-8 bg-emerald-500 rounded-full"></div>
+                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Personal Information</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
+                    <!-- Left Column -->
+                    <div class="space-y-8">
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Full Name</span>
+                            <span id="profile-user-name" class="text-base font-bold text-slate-800">Shihal Munim Hasan</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Gender</span>
+                            <span class="text-base font-bold text-slate-800">Male</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Birth Date</span>
+                            <span class="text-base font-bold text-slate-800">28 Jul 1999</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Religion</span>
+                            <span class="text-base font-bold text-slate-800">Islam</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Bank Account Number</span>
+                            <span class="text-base font-bold text-slate-800">18891676501</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-8">
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Employee Number</span>
+                            <span class="text-base font-bold text-slate-800">7699</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Telenor ID</span>
+                            <span id="profile-user-id" class="text-base font-bold text-slate-800">989800</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Mobile Number</span>
+                            <span class="text-base font-bold text-slate-800">+880 1711-092637</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Bank Name</span>
+                            <span class="text-base font-bold text-slate-800">Standard Chartered</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Employment Information -->
+            <section>
+                <div class="flex items-center gap-3 mb-10">
+                    <div class="w-1.5 h-8 bg-blue-500 rounded-full"></div>
+                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Employment Information</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
+                    <!-- Left Column -->
+                    <div class="space-y-8">
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Joining Date</span>
+                            <span class="text-base font-bold text-slate-800">04 Aug 2024</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Designation</span>
+                            <span class="text-base font-bold text-slate-800">Executive-Digital Analytics</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Band</span>
+                            <span class="text-base font-bold text-slate-800">E</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Location</span>
+                            <span class="text-base font-bold text-slate-800">GP House-Level-7</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-8">
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">TIN Number</span>
+                            <span class="text-base font-bold text-slate-800">465435954400</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Division</span>
+                            <span class="text-base font-bold text-slate-800">Product</span>
+                        </div>
+                        <div class="flex flex-col border-b border-slate-50 pb-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Department</span>
+                            <span class="text-base font-bold text-slate-800">Analytics and AI</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- CSS -->
+<style>
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes slide-in-from-bottom {
+        from { transform: translateY(1rem); }
+        to { transform: translateY(0); }
+    }
+    .animate-in {
+        animation: fade-in 0.5s ease-out, slide-in-from-bottom 0.5s ease-out;
+    }
+</style>
+
+<!-- JAVASCRIPT -->
+<script>
+    (function() {
+        // Re-init Lucide icons for this fragment
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    })();
+</script>

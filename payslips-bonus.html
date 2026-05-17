@@ -1,0 +1,200 @@
+<!-- BONUS PAYSLIPS SECTION -->
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    
+    <!-- GROUP 1: Bonus Overview (Top Row) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Bonus Payslip (Main Card) -->
+        <div class="bg-indigo-600 rounded-[2rem] p-8 shadow-xl shadow-indigo-200 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+            <div class="relative z-10">
+                <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-6 border border-white/20">
+                    <i data-lucide="gift" class="w-6 h-6 text-white"></i>
+                </div>
+                <p class="text-[10px] font-black text-indigo-200 uppercase tracking-widest mb-1">Total Bonus Earned</p>
+                <div class="cursor-pointer group/reveal" onclick="revealSalary(this, '৳25,000')">
+                    <h2 class="text-3xl font-black text-white salary-value">৳••••••</h2>
+                    <p class="text-[10px] text-indigo-300 mt-2 group-hover/reveal:text-white transition-colors flex items-center gap-1">
+                        <i data-lucide="eye" class="w-3 h-3"></i> Click to reveal
+                    </p>
+                </div>
+                <button class="mt-6 w-full py-3 bg-white text-indigo-600 rounded-xl font-black text-xs hover:bg-indigo-50 transition-all shadow-lg">
+                    View Details
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 2: Last Bonus Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center border border-emerald-100">
+                    <i data-lucide="check-circle" class="w-6 h-6 text-emerald-500"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-black text-slate-900">Eid Bonus 2026</h3>
+                    <span class="bg-emerald-100 text-emerald-600 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Paid</span>
+                </div>
+            </div>
+            <div class="cursor-pointer mb-6" onclick="revealSalary(this, '৳15,000')">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Amount</p>
+                <h4 class="text-xl font-black text-slate-900 salary-value">৳••••••</h4>
+            </div>
+            <button class="w-full py-3 bg-slate-50 text-slate-900 rounded-xl font-black text-xs hover:bg-slate-100 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i> Download Slip
+            </button>
+        </div>
+
+        <!-- Card 3: Upcoming Bonus Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all border-dashed">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center border border-blue-100">
+                    <i data-lucide="calendar-clock" class="w-6 h-6 text-blue-500"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-black text-slate-900">Year-End Bonus</h3>
+                    <span class="bg-blue-100 text-blue-600 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Coming Soon</span>
+                </div>
+            </div>
+            <div class="cursor-pointer mb-6" onclick="revealSalary(this, '৳10,000')">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Expected Amount</p>
+                <h4 class="text-xl font-black text-slate-900 salary-value">৳••••••</h4>
+            </div>
+            <div class="p-3 bg-blue-50/50 rounded-xl border border-blue-100">
+                <p class="text-[10px] font-bold text-blue-600 text-center">Expected: June 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- GROUP 2: Bonus Breakdown -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 4: Festival Bonus Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+            <h3 class="text-sm font-black text-slate-900 mb-8 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Festival Bonus Breakdown
+            </h3>
+            <div class="space-y-6">
+                <div class="flex justify-between items-center p-4 bg-slate-50 rounded-2xl group hover:bg-white hover:shadow-md transition-all cursor-pointer" onclick="revealSalary(this, '৳15,000')">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center shadow-sm">🌙</div>
+                        <div>
+                            <p class="text-xs font-black text-slate-800">Eid-ul-Fitr</p>
+                            <p class="text-[10px] text-slate-400 font-bold">April 2026</p>
+                        </div>
+                    </div>
+                    <span class="text-sm font-black text-slate-900 salary-value">৳••••••</span>
+                </div>
+                <div class="flex justify-between items-center p-4 bg-slate-50 rounded-2xl group hover:bg-white hover:shadow-md transition-all cursor-pointer" onclick="revealSalary(this, '৳12,000')">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center shadow-sm">🪔</div>
+                        <div>
+                            <p class="text-xs font-black text-slate-800">Durga Puja</p>
+                            <p class="text-[10px] text-slate-400 font-bold">October 2025</p>
+                        </div>
+                    </div>
+                    <span class="text-sm font-black text-slate-900 salary-value">৳••••••</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5: Monthly Bonus Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+            <h3 class="text-sm font-black text-slate-900 mb-8 flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-4 h-4 text-emerald-500"></i> Performance & Incentives
+            </h3>
+            <div class="space-y-4">
+                <div class="flex justify-between items-center cursor-pointer group" onclick="revealSalary(this, '৳5,000')">
+                    <span class="text-xs font-bold text-slate-500">Monthly Performance (Mar)</span>
+                    <span class="text-sm font-black text-slate-900 salary-value">৳••••••</span>
+                </div>
+                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-emerald-500 h-full w-[85%] rounded-full"></div>
+                </div>
+                
+                <div class="flex justify-between items-center cursor-pointer group mt-6" onclick="revealSalary(this, '৳3,500')">
+                    <span class="text-xs font-bold text-slate-500">Sales Incentive (Feb)</span>
+                    <span class="text-sm font-black text-slate-900 salary-value">৳••••••</span>
+                </div>
+                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-blue-500 h-full w-[60%] rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GROUP 3: Bonus History & Analytics -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Card 6: Bonus History Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm lg:col-span-2 overflow-hidden">
+            <h3 class="text-sm font-black text-slate-900 mb-8">Bonus History</h3>
+            <div class="overflow-x-auto max-h-[300px] overflow-y-auto custom-scrollbar">
+                <table class="w-full text-left border-separate border-spacing-y-3">
+                    <thead>
+                        <tr class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                            <th class="pb-4 px-4 sticky top-0 bg-white z-10">Date</th>
+                            <th class="pb-4 px-4 sticky top-0 bg-white z-10">Bonus Type</th>
+                            <th class="pb-4 px-4 sticky top-0 bg-white z-10">Amount</th>
+                            <th class="pb-4 px-4 sticky top-0 bg-white z-10">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl">
+                            <td class="py-4 px-4 font-bold text-slate-800 rounded-l-2xl">10 Apr 2026</td>
+                            <td class="py-4 px-4 text-slate-500 font-medium">Eid-ul-Fitr Bonus</td>
+                            <td class="py-4 px-4 font-black text-slate-900 cursor-pointer" onclick="revealSalary(this, '৳15,000')">৳••••••</td>
+                            <td class="py-4 px-4 rounded-r-2xl">
+                                <span class="bg-emerald-100 text-emerald-600 text-[10px] font-black px-2 py-1 rounded-lg uppercase">Paid</span>
+                            </td>
+                        </tr>
+                        <tr class="bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-2xl">
+                            <td class="py-4 px-4 font-bold text-slate-800 rounded-l-2xl">05 Mar 2026</td>
+                            <td class="py-4 px-4 text-slate-500 font-medium">Performance Bonus</td>
+                            <td class="py-4 px-4 font-black text-slate-900 cursor-pointer" onclick="revealSalary(this, '৳5,000')">৳••••••</td>
+                            <td class="py-4 px-4 rounded-r-2xl">
+                                <span class="bg-emerald-100 text-emerald-600 text-[10px] font-black px-2 py-1 rounded-lg uppercase">Paid</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Card 7: Bonus Trend Card -->
+        <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+            <h3 class="text-sm font-black text-slate-900 mb-8">Yearly Bonus Trend</h3>
+            <div class="h-48 flex items-end gap-3 px-2">
+                <div class="flex-1 bg-slate-50 rounded-t-xl h-[30%] relative group">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">৳12k</div>
+                </div>
+                <div class="flex-1 bg-slate-50 rounded-t-xl h-[45%] relative group">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">৳18k</div>
+                </div>
+                <div class="flex-1 bg-indigo-500 rounded-t-xl h-[90%] relative group shadow-lg shadow-indigo-100">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">৳25k</div>
+                </div>
+                <div class="flex-1 bg-slate-50 rounded-t-xl h-[60%] relative group"></div>
+            </div>
+            <div class="flex justify-between mt-4 px-2 text-[10px] font-black text-slate-400 uppercase">
+                <span>2024</span><span>2025</span><span>2026</span><span>2027</span>
+            </div>
+            <p class="text-[10px] text-slate-400 mt-6 font-bold uppercase text-center">Projected Growth: +15%</p>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+    (function() {
+        // Salary Reveal Logic
+        window.revealSalary = function(element, value) {
+            const valueElement = element.querySelector('.salary-value') || element;
+            if (valueElement.innerText.includes('•')) {
+                valueElement.innerText = value;
+                valueElement.classList.add('animate-in', 'fade-in', 'duration-300');
+            }
+        };
+
+        // Re-init Lucide icons
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    })();
+</script>
